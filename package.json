@@ -1,7 +1,7 @@
 {
-  "name": "crm-liberty-wear",
+  "name": "liberty-wear-costos",
   "version": "1.0.0",
-  "description": "Sistema de Gestión Comercial, CRM, Presupuestos y Pedidos - Liberty Wear",
+  "description": "Sistema de gestión de costos y precios automatizados para LIBERTY WEAR",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
@@ -9,8 +9,5 @@
   "engines": {
     "node": ">=18.0.0"
   },
-  "dependencies": {
-    "express": "^4.19.2",
-    "pg": "^8.12.0"
-  }
+  "private": true
 }
