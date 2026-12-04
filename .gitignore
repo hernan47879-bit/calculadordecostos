@@ -1,6 +1,4 @@
 node_modules/
 .env
-.env.local
+data_store.json
 .DS_Store
-Thumbs.db
-*.log
