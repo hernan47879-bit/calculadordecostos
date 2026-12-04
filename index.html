@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LIBERTY WEAR | Gestión de Costos y Precios</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#0A192F',
+              900: '#0F2547',
+              800: '#1E3A8A',
+              700: '#1D4ED8'
+            },
+            surface: '#F8FAFC'
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="min-h-screen flex flex-col bg-slate-100 text-slate-900 antialiased">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="bg-navy-950 text-white shadow-lg sticky top-0 z-40 border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between py-3 md:py-0 md:h-16 gap-3">
+        <!-- Brand -->
+        <div class="brand-block flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-navy-800 to-emerald-500 flex items-center justify-center font-extrabold text-sm tracking-wider shadow-inner border border-white/20">
+              LW
+            </div>
+            <div>
+              <span class="font-extrabold tracking-wide text-base sm:text-lg text-white block leading-none">
+                LIBERTY WEAR
+              </span>
+              <span class="text-[11px] text-slate-300 tracking-wider uppercase font-medium">
+                Costos &amp; Pricing Industrial
+              </span>
+            </div>
+          </div>
+          <!-- Mobile Backup Buttons -->
+          <div class="flex md:hidden items-center gap-1.5">
+            <button type="button" onclick="LibertyApp.exportBackup()" title="Exportar JSON" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-medium">
+              Exportar
+            </button>
+            <button type="button" onclick="LibertyApp.triggerImport()" title="Importar JSON" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-medium">
+              Importar
+            </button>
+          </div>
+        </div>
+
+        <!-- 3 Main Navigation Tabs -->
+        <nav class="flex items-center gap-1 overflow-x-auto pb-1 md:pb-0" aria-label="Navegación principal">
+          <button type="button" data-tab="quoter" class="nav-tab active px-3.5 py-2.5 md:py-5 text-xs sm:text-sm font-semibold text-slate-200 hover:text-white rounded-t-lg whitespace-nowrap flex items-center gap-2">
+            <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+            Cotizador / Armador
+          </button>
+          <button type="button" data-tab="master" class="nav-tab px-3.5 py-2.5 md:py-5 text-xs sm:text-sm font-semibold text-slate-300 hover:text-white rounded-t-lg whitespace-nowrap flex items-center gap-2">
+            <svg class="w-4 h-4 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/></svg>
+            Base de Insumos y Precios
+          </button>
+          <button type="button" data-tab="catalog" class="nav-tab px-3.5 py-2.5 md:py-5 text-xs sm:text-sm font-semibold text-slate-300 hover:text-white rounded-t-lg whitespace-nowrap flex items-center gap-2">
+            <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+            Catálogo Guardado
+            <span id="navCatalogBadge" class="ml-0.5 px-1.5 py-0.5 text-[11px] rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 tabular-nums">0</span>
+          </button>
+        </nav>
+
+        <!-- Desktop USD Rate & JSON Backup Controls -->
+        <div class="hidden md:flex items-center gap-2">
+          <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-xs">
+            <span class="font-bold text-emerald-300">USD $</span>
+            <input id="navUsdRate" type="number" min="1" step="10" title="Cotización Dólar Manual (ARS)" class="w-16 bg-transparent text-white font-bold tabular-nums focus:outline-none border-b border-emerald-400/40 focus:border-emerald-300 text-right" />
+          </div>
+          <button type="button" onclick="LibertyApp.exportBackup()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-medium text-slate-100 transition flex items-center gap-1.5 border border-white/10">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            Exportar JSON
+          </button>
+          <button type="button" onclick="LibertyApp.triggerImport()" class="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-medium text-slate-100 transition flex items-center gap-1.5 border border-white/10">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+            Importar JSON
+          </button>
+          <input type="file" id="importFileInput" accept=".json,application/json" class="hidden" />
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+    <!-- =================================================================== -->
+    <!-- TAB 1: COTIZADOR / ARMADOR DE COSTOS                                -->
+    <!-- =================================================================== -->
+    <section id="tab-quoter" class="tab-panel">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-5">
+        <div>
+          <h1 class="text-xl sm:text-2xl font-bold text-navy-950 tracking-tight">Cotizador / Armador de Costos</h1>
+          <p class="text-sm text-slate-500">Armá la receta de la prenda y visualizá costos y precios sugeridos en tiempo real.</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <span id="editingModeBadge" class="hidden px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800 border border-amber-200">
+            Editando prenda del catálogo
+          </span>
+          <button type="button" onclick="LibertyApp.resetQuoter()" class="px-3.5 py-2 rounded-lg bg-white border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700 shadow-sm transition">
+            Limpiar / Nueva Prenda
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- LEFT COLUMN: INTERACTIVE FORM -->
+        <div class="lg:col-span-7 xl:col-span-8 space-y-5">
+
+          <!-- BLOCK 1: Datos de la Prenda -->
+          <div class="bg-white rounded-xl shadow-sm border border-slate-200/80 overflow-hidden">
+            <div class="bg-surface px-5 py-3.5 border-b border-slate-200/80 flex items-center gap-2.5">
+              <span class="w-6 h-6 rounded-md bg-navy-800 text-white text-xs font-bold flex items-center justify-center">1</span>
+              <h2 class="font-bold text-navy-950 text-sm sm:text-base">Datos de la Prenda</h2>
+            </div>
+            <div class="p-5 grid grid-cols-1 sm:grid-cols-12 gap-4">
+              <div class="sm:col-span-5">
+                <label for="qName" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5">Nombre del artículo</label>
+                <input id="qName" type="text" placeholder="Ej. Camiseta Titular Sublimada" class="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-navy-800 focus:border-navy-800" />
+              </div>
+              <div class="sm:col-span-3">
+                <label for="qLine" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5">Línea</label>
+                <select id="qLine" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-navy-800">
+                  <option value="Deportivo">Deportivo</option>
+                  <option value="Egresados">Egresados</option>
+                  <option value="Urbano">Urbano</option>
+                </select>
+              </div>
+              <div class="sm:col-span-2">
+                <label for="qBatchQty" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5">Lote (u.)</label>
+                <input id="qBatchQty" type="number" min="1" step="1" value="1" class="w-full rounded-lg border border-slate-300 px-3.5 py-2 text-sm tabular-nums focus:outline-none focus:ring-2 focus:ring-navy-800" />
+              </div>
+              <div class="sm:col-span-2">
+                <label for="qQuoteCurrency" class="block text-xs font-semibold text-slate-600 uppercase tracking-wider mb-1.5">Moneda</label>
+                <select id="qQuoteCurrency" class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm bg-white font-semibold focus:outline-none focus:ring-2 focus:ring-navy-800">
+                  <option value="ARS">ARS ($)</option>
+                  <option value="USD">USD (U$S)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- BLOCK 2: Tejido (hasta 50 ítems) -->
+          <div class="bg-white rounded-xl shadow-sm border border-slate-200/80 overflow-hidden">
+            <div class="bg-surface px-5 py-3.5 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-md bg-navy-800 text-white text-xs font-bold flex items-center justify-center">2</span>
+                <h2 class="font-bold text-navy-950 text-sm sm:text-base">Tejido</h2>
+                <span id="qFabricsCountBadge" class="text-[11px] font-semibold text-slate-500 bg-slate-200/70 px-2 py-0.5 rounded-full tabular-nums">0/50</span>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <span id="qFabricSubtotalBadge" class="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full tabular-nums">
+                  Subtotal: $ 0,00
+                </span>
+                <button type="button" id="btnAddFabric" onclick="LibertyApp.addFabricRow()" class="px-3 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-900 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs font-semibold transition flex items-center gap-1 shadow-sm">
+                  <span class="text-sm font-bold leading-none">+</span> Agregar Tejido
+                </button>
+              </div>
+            </div>
+            <div class="p-5">
+              <div id="qFabricsList" class="space-y-3"></div>
+              <p id="qFabricsEmpty" class="text-center text-xs sm:text-sm text-slate-400 py-4 border border-dashed border-slate-200 rounded-lg">
+                Sin tejidos cargados. Hacé clic en <strong>+ Agregar Tejido</strong> para sumar un renglón (hasta 50).
+              </p>
+            </div>
+          </div>
+
+          <!-- BLOCK 3: Avíos e Insumos (hasta 50 ítems) -->
+          <div class="bg-white rounded-xl shadow-sm border border-slate-200/80 overflow-hidden">
+            <div class="bg-surface px-5 py-3.5 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-md bg-navy-800 text-white text-xs font-bold flex items-center justify-center">3</span>
+                <h2 class="font-bold text-navy-950 text-sm sm:text-base">Avíos e Insumos</h2>
+                <span id="qTrimsCountBadge" class="text-[11px] font-semibold text-slate-500 bg-slate-200/70 px-2 py-0.5 rounded-full tabular-nums">0/50</span>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <span id="qTrimsSubtotalBadge" class="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full tabular-nums">
+                  Subtotal: $ 0,00
+                </span>
+                <button type="button" id="btnAddTrim" onclick="LibertyApp.addTrimRow()" class="px-3 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-900 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs font-semibold transition flex items-center gap-1 shadow-sm">
+                  <span class="text-sm font-bold leading-none">+</span> Agregar Avío
+                </button>
+              </div>
+            </div>
+            <div class="p-5">
+              <div id="qTrimsList" class="space-y-2.5"></div>
+              <p id="qTrimsEmpty" class="text-center text-xs sm:text-sm text-slate-400 py-4 border border-dashed border-slate-200 rounded-lg">
+                Sin avíos cargados. Hacé clic en <strong>+ Agregar Avío</strong> para sumar un renglón (hasta 50).
+              </p>
+            </div>
+          </div>
+
+          <!-- BLOCK 4: Mano de Obra (Talleres) (hasta 50 ítems) -->
+          <div class="bg-white rounded-xl shadow-sm border border-slate-200/80 overflow-hidden">
+            <div class="bg-surface px-5 py-3.5 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-md bg-navy-800 text-white text-xs font-bold flex items-center justify-center">4</span>
+                <h2 class="font-bold text-navy-950 text-sm sm:text-base">Mano de Obra (Talleres)</h2>
+                <span id="qLaborCountBadge" class="text-[11px] font-semibold text-slate-500 bg-slate-200/70 px-2 py-0.5 rounded-full tabular-nums">0/50</span>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <span id="qLaborSubtotalBadge" class="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full tabular-nums">
+                  Subtotal: $ 0,00
+                </span>
+                <button type="button" id="btnAddLabor" onclick="LibertyApp.addLaborRow()" class="px-3 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-900 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs font-semibold transition flex items-center gap-1 shadow-sm">
+                  <span class="text-sm font-bold leading-none">+</span> Agregar Taller
+                </button>
+              </div>
+            </div>
+            <div class="p-5">
+              <div id="qLaborList" class="space-y-2.5"></div>
+              <p id="qLaborEmpty" class="text-center text-xs sm:text-sm text-slate-400 py-4 border border-dashed border-slate-200 rounded-lg">
+                Sin mano de obra cargada. Hacé clic en <strong>+ Agregar Taller</strong> para sumar corte, confección, estampado, etc. (hasta 50).
+              </p>
+            </div>
+          </div>
+
+          <!-- BLOCK 5: Logística (hasta 50 ítems) -->
+          <div class="bg-white rounded-xl shadow-sm border border-slate-200/80 overflow-hidden">
+            <div class="bg-surface px-5 py-3.5 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                <span class="w-6 h-6 rounded-md bg-navy-800 text-white text-xs font-bold flex items-center justify-center">5</span>
+                <h2 class="font-bold text-navy-950 text-sm sm:text-base">Logística</h2>
+                <span id="qLogisticsCountBadge" class="text-[11px] font-semibold text-slate-500 bg-slate-200/70 px-2 py-0.5 rounded-full tabular-nums">0/50</span>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <span id="qLogisticsSubtotalBadge" class="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full tabular-nums">
+                  Por prenda: $ 0,00
+                </span>
+                <button type="button" id="btnAddLogistics" onclick="LibertyApp.addLogisticsRow()" class="px-3 py-1.5 rounded-lg bg-navy-800 hover:bg-navy-900 disabled:opacity-40 disabled:cursor-not-allowed text-white text-xs font-semibold transition flex items-center gap-1 shadow-sm">
+                  <span class="text-sm font-bold leading-none">+</span> Agregar Logística
+                </button>
+              </div>
+            </div>
+            <div class="p-5">
+              <div id="qLogisticsList" class="space-y-2.5"></div>
+              <p id="qLogisticsEmpty" class="text-center text-xs sm:text-sm text-slate-400 py-4 border border-dashed border-slate-200 rounded-lg">
+                Sin logística cargada. Hacé clic en <strong>+ Agregar Logística</strong> para sumar fletes o traslados (hasta 50).
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT COLUMN: LIVE TICKET SIDEBAR -->
+        <aside class="lg:col-span-5 xl:col-span-4 lg:sticky lg:top-20">
+          <div class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
+            <!-- Ticket Header -->
+            <div class="bg-navy-950 text-white px-5 py-4 flex items-center justify-between">
+              <div>
+                <span class="text-[11px] uppercase tracking-widest text-emerald-400 font-bold block">Ticket en Vivo</span>
+                <h3 class="text-base font-bold leading-tight">Resumen de Costos y Precios</h3>
+              </div>
+              <span id="ticketBatchTag" class="text-xs bg-white/10 px-2.5 py-1 rounded-md font-medium tabular-nums">Lote: 1 u.</span>
+            </div>
+
+            <div class="p-5 space-y-5">
+              <!-- Cost Breakdown Rows -->
+              <div class="space-y-2 text-sm">
+                <div class="flex justify-between items-center text-slate-600">
+                  <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-navy-800"></span>Tejido (c/ merma)</span>
+                  <span id="tCostFabric" class="font-semibold text-slate-900 tabular-nums">$ 0,00</span>
+                </div>
+                <div class="flex justify-between items-center text-slate-600">
+                  <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-sky-500"></span>Avíos</span>
+                  <span id="tCostTrims" class="font-semibold text-slate-900 tabular-nums">$ 0,00</span>
+                </div>
+                <div class="flex justify-between items-center text-slate-600">
+                  <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>Corte</span>
+                  <span id="tCostCorte" class="font-semibold text-slate-900 tabular-nums">$ 0,00</span>
+                </div>
+                <div class="flex justify-between items-center text-slate-600">
+                  <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>Mano de Obra</span>
+                  <span id="tCostLabor" class="font-semibold text-slate-900 tabular-nums">$ 0,00</span>
+                </div>
+                <div class="flex justify-between items-center text-slate-600">
+                  <span class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span>Logística</span>
+                  <span id="tCostLogistics" class="font-semibold text-slate-900 tabular-nums">$ 0,00</span>
+                </div>
+              </div>
+
+              <!-- Stacked Percentage Bar -->
+              <div>
+                <div class="h-3 w-full rounded-full overflow-hidden flex bg-slate-100" id="tBreakdownBar">
+                  <div id="barFabric" class="bg-navy-800 transition-all duration-300" style="width: 0%"></div>
+                  <div id="barTrims" class="bg-sky-500 transition-all duration-300" style="width: 0%"></div>
+                  <div id="barCorte" class="bg-amber-500 transition-all duration-300" style="width: 0%"></div>
+                  <div id="barLabor" class="bg-indigo-500 transition-all duration-300" style="width: 0%"></div>
+                  <div id="barLogistics" class="bg-slate-400 transition-all duration-300" style="width: 0%"></div>
+                </div>
+                <div id="tBreakdownLegend" class="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-slate-500 tabular-nums"></div>
+              </div>
+
+              <!-- Total Unit Cost -->
+              <div class="bg-surface rounded-xl p-4 border border-slate-200 flex items-center justify-between">
+                <div>
+                  <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider block">Costo Total Unitario</span>
+                  <span class="text-[11px] text-slate-400">Costo neto de producción</span>
+                </div>
+                <div class="text-right">
+                  <span id="tTotalUnitCost" class="text-2xl font-extrabold text-navy-950 tabular-nums block">$ 0,00</span>
+                  <span id="tTotalUnitCostUsd" class="hidden text-xs font-bold text-emerald-700 tabular-nums">U$S 0,00</span>
+                </div>
+              </div>
+
+              <!-- Automated Selling Prices -->
+              <div class="space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500">Precios de Venta Sugeridos</h4>
+                  <span id="tUsdRefTag" class="hidden text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full tabular-nums">USD = $ 0,00</span>
+                </div>
+
+                <!-- Minorista / Tiendanube -->
+                <div class="rounded-xl border border-emerald-200 bg-emerald-50/60 p-3.5">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-navy-950">Minorista / Tiendanube</span>
+                    <div class="text-right">
+                      <span id="tPriceRetail" class="text-lg font-extrabold text-emerald-700 tabular-nums block">$ 0,00</span>
+                      <span id="tPriceRetailUsd" class="hidden text-[11px] font-bold text-emerald-800 tabular-nums">U$S 0,00</span>
+                    </div>
+                  </div>
+                  <div class="mt-1 flex items-center justify-between text-[11px] text-emerald-800 tabular-nums">
+                    <span id="tProfitRetail">Ganancia neta: $ 0,00 (0%)</span>
+                    <span id="tFeeRetail" class="text-slate-500">Comisión: $ 0,00</span>
+                  </div>
+                </div>
+
+                <!-- Consumidor Final -->
+                <div class="rounded-xl border border-slate-200 bg-surface p-3.5">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-navy-950">Consumidor Final</span>
+                    <div class="text-right">
+                      <span id="tPriceEgresados" class="text-lg font-extrabold text-navy-800 tabular-nums block">$ 0,00</span>
+                      <span id="tPriceEgresadosUsd" class="hidden text-[11px] font-bold text-navy-700 tabular-nums">U$S 0,00</span>
+                    </div>
+                  </div>
+                  <div class="mt-1 flex items-center justify-between text-[11px] text-emerald-700 font-medium tabular-nums">
+                    <span id="tProfitEgresados">Ganancia neta: $ 0,00 (0%)</span>
+                  </div>
+                </div>
+
+                <!-- Mayorista / Clubes -->
+                <div class="rounded-xl border border-slate-200 bg-surface p-3.5">
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-bold text-navy-950">Mayorista / Clubes</span>
+                    <div class="text-right">
+                      <span id="tPriceWholesale" class="text-lg font-extrabold text-navy-950 tabular-nums block">$ 0,00</span>
+                      <span id="tPriceWholesaleUsd" class="hidden text-[11px] font-bold text-slate-600 tabular-nums">U$S 0,00</span>
+                    </div>
+                  </div>
+                  <div class="mt-1 flex items-center justify-between text-[11px] text-emerald-700 font-medium tabular-nums">
+                    <span id="tProfitWholesale">Ganancia neta: $ 0,00 (0%)</span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Save CTA -->
+              <div class="pt-1 space-y-2">
+                <button type="button" onclick="LibertyApp.saveCurrentGarment()" id="btnSaveGarment" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md shadow-emerald-600/20 transition flex items-center justify-center gap-2">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+                  <span id="btnSaveGarmentLabel">Guardar Prenda en el Catálogo</span>
+                </button>
+                <button type="button" id="btnDuplicateNew" onclick="LibertyApp.saveCurrentGarment(true)" class="hidden w-full py-2 px-4 rounded-xl bg-navy-800 hover:bg-navy-900 text-white font-semibold text-xs transition">
+                  Guardar como Nueva Variante
+                </button>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 2: BASE DE INSUMOS Y PRECIOS                                    -->
+    <!-- =================================================================== -->
+    <section id="tab-master" class="tab-panel hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h1 class="text-xl sm:text-2xl font-bold text-navy-950 tracking-tight">Base de Insumos y Precios</h1>
+          <p class="text-sm text-slate-500">Configuración maestra. Cada cambio actualiza automáticamente todas las prendas del catálogo.</p>
+        </div>
+        <button type="button" onclick="LibertyApp.confirmResetDefaults()" class="px-3.5 py-2 rounded-lg bg-white border border-slate-200 hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200 text-xs font-semibold text-slate-600 transition self-start sm:self-auto">
+          Restaurar Valores Iniciales
+        </button>
+      </div>
+
+      <!-- 0. Cotización Dólar Manual -->
+      <div class="bg-white rounded-xl shadow-sm border border-emerald-200 overflow-hidden">
+        <div class="bg-gradient-to-r from-navy-950 to-navy-800 text-white px-5 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <h2 class="font-bold text-sm sm:text-base flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded bg-emerald-500 text-white text-xs font-extrabold">USD → ARS</span>
+              Cotización Dólar Manual
+            </h2>
+            <p class="text-xs text-slate-300">Todos los tejidos, avíos y productos cotizados en dólares se convierten automáticamente a pesos con este valor.</p>
+          </div>
+          <div class="flex items-center gap-2 bg-white/10 px-3.5 py-2 rounded-xl border border-white/20">
+            <span class="text-xs font-bold text-emerald-300 whitespace-nowrap">1 USD = $</span>
+            <input id="sUsdRate" type="number" min="1" step="10" class="w-28 rounded-lg border border-white/30 bg-white px-3 py-1.5 text-base font-extrabold text-navy-950 tabular-nums focus:outline-none focus:ring-2 focus:ring-emerald-400" />
+            <span class="text-xs font-semibold text-slate-200">ARS</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4. Reglas de Márgenes y Canales de Venta (Global Config) -->
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="bg-navy-950 text-white px-5 py-3.5 flex items-center justify-between">
+          <div>
+            <h2 class="font-bold text-sm sm:text-base">Reglas de Márgenes, Merma y Canales de Venta</h2>
+            <p class="text-xs text-slate-300">Parámetros globales aplicados en el cotizador y catálogo</p>
+          </div>
+          <span class="text-[11px] bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 px-2.5 py-1 rounded-full font-semibold">Auto-guardado</span>
+        </div>
+        <div class="p-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <div class="bg-surface p-3.5 rounded-lg border border-slate-200">
+            <label for="sWastePct" class="block text-xs font-semibold text-slate-600 mb-1">Merma / Desperdicio (%)</label>
+            <input id="sWastePct" type="number" min="0" max="100" step="0.5" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-bold tabular-nums bg-white" />
+            <span class="text-[11px] text-slate-400 mt-1 block">Por defecto en telas</span>
+          </div>
+          <div class="bg-surface p-3.5 rounded-lg border border-slate-200">
+            <label for="sRetailMargin" class="block text-xs font-semibold text-slate-600 mb-1">Margen Minorista (%)</label>
+            <input id="sRetailMargin" type="number" min="0" step="1" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-bold text-emerald-700 tabular-nums bg-white" />
+            <span class="text-[11px] text-slate-400 mt-1 block">Sobre costo unitario</span>
+          </div>
+          <div class="bg-surface p-3.5 rounded-lg border border-slate-200">
+            <label for="sPlatformFee" class="block text-xs font-semibold text-slate-600 mb-1">Comisión Tiendanube (%)</label>
+            <input id="sPlatformFee" type="number" min="0" max="90" step="0.5" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-bold tabular-nums bg-white" />
+            <span class="text-[11px] text-slate-400 mt-1 block">Pasarela / plataforma</span>
+          </div>
+          <div class="bg-surface p-3.5 rounded-lg border border-slate-200">
+            <label for="sEgresadosMargin" class="block text-xs font-semibold text-slate-600 mb-1">Margen Consumidor Final (%)</label>
+            <input id="sEgresadosMargin" type="number" min="0" step="1" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-bold text-navy-800 tabular-nums bg-white" />
+            <span class="text-[11px] text-slate-400 mt-1 block">Venta directa / consumidor final</span>
+          </div>
+          <div class="bg-surface p-3.5 rounded-lg border border-slate-200">
+            <label for="sWholesaleMargin" class="block text-xs font-semibold text-slate-600 mb-1">Margen Mayorista (%)</label>
+            <input id="sWholesaleMargin" type="number" min="0" step="1" class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-bold text-navy-950 tabular-nums bg-white" />
+            <span class="text-[11px] text-slate-400 mt-1 block">Clubes / revendedores</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 1. Tejidos (Telas) -->
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="bg-surface px-5 py-3.5 border-b border-slate-200 flex items-center justify-between">
+          <div>
+            <h2 class="font-bold text-navy-950 text-base">1. Tejidos (Telas)</h2>
+            <p class="text-xs text-slate-500">El Precio por Metro se calcula automáticamente (Precio/Kg ÷ Rinde)</p>
+          </div>
+          <button type="button" onclick="LibertyApp.openMasterModal('fabric')" class="px-3.5 py-2 rounded-lg bg-navy-800 hover:bg-navy-900 text-white text-xs font-semibold transition shadow-sm">
+            + Nuevo Tejido
+          </button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-slate-50 text-xs uppercase text-slate-500 border-b border-slate-200">
+              <tr>
+                <th class="px-5 py-3 font-semibold">Nombre del Tejido</th>
+                <th class="px-4 py-3 font-semibold text-right">Ancho Rollo (m)</th>
+                <th class="px-4 py-3 font-semibold text-right">Rinde (m/kg)</th>
+                <th class="px-4 py-3 font-semibold text-right">Precio / Kg ($)</th>
+                <th class="px-4 py-3 font-semibold text-right text-navy-800">Precio / Metro ($)</th>
+                <th class="px-5 py-3 font-semibold text-right">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tableFabricsBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 2. Avíos -->
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="bg-surface px-5 py-3.5 border-b border-slate-200 flex items-center justify-between">
+          <div>
+            <h2 class="font-bold text-navy-950 text-base">2. Avíos</h2>
+            <p class="text-xs text-slate-500">Cierres, cordones, rib, etiquetas, bolsas e insumos</p>
+          </div>
+          <button type="button" onclick="LibertyApp.openMasterModal('trim')" class="px-3.5 py-2 rounded-lg bg-navy-800 hover:bg-navy-900 text-white text-xs font-semibold transition shadow-sm">
+            + Nuevo Avío
+          </button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-slate-50 text-xs uppercase text-slate-500 border-b border-slate-200">
+              <tr>
+                <th class="px-5 py-3 font-semibold">Nombre del Avío</th>
+                <th class="px-4 py-3 font-semibold">Unidad de Medida</th>
+                <th class="px-4 py-3 font-semibold text-right">Precio Unitario ($)</th>
+                <th class="px-5 py-3 font-semibold text-right">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tableTrimsBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 3. Corte y Mano de Obra -->
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="bg-surface px-5 py-3.5 border-b border-slate-200 flex items-center justify-between">
+          <div>
+            <h2 class="font-bold text-navy-950 text-base">3. Corte y Mano de Obra (Talleres)</h2>
+            <p class="text-xs text-slate-500">Tarifario base reutilizable por operación o prenda</p>
+          </div>
+          <button type="button" onclick="LibertyApp.openMasterModal('labor')" class="px-3.5 py-2 rounded-lg bg-navy-800 hover:bg-navy-900 text-white text-xs font-semibold transition shadow-sm">
+            + Nueva Tarifa
+          </button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-slate-50 text-xs uppercase text-slate-500 border-b border-slate-200">
+              <tr>
+                <th class="px-5 py-3 font-semibold">Operación / Prenda</th>
+                <th class="px-4 py-3 font-semibold">Categoría</th>
+                <th class="px-4 py-3 font-semibold text-right">Costo por Prenda ($)</th>
+                <th class="px-5 py-3 font-semibold text-right">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tableLaborBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- TAB 3: CATÁLOGO DE PRENDAS GUARDADAS                                -->
+    <!-- =================================================================== -->
+    <section id="tab-catalog" class="tab-panel hidden space-y-5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div>
+          <h1 class="text-xl sm:text-2xl font-bold text-navy-950 tracking-tight">Catálogo de Prendas Guardadas</h1>
+          <p class="text-sm text-slate-500">Todos los costos y precios se recalculan automáticamente según la Base de Insumos vigente.</p>
+        </div>
+        <button type="button" onclick="LibertyApp.switchTab('quoter')" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm transition self-start md:self-auto">
+          + Cotizar Nueva Prenda
+        </button>
+      </div>
+
+      <!-- Search & Filter Bar -->
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+        <div class="relative flex-1 max-w-md">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+          <input id="catalogSearch" type="text" placeholder="Buscar prenda o tejido..." class="w-full pl-10 pr-4 py-2 rounded-lg border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-navy-800" />
+        </div>
+        <div class="flex items-center gap-2 flex-wrap" id="catalogLineFilters">
+          <button type="button" data-line="Todas" class="filter-line-btn active px-3 py-1.5 rounded-lg text-xs font-semibold bg-navy-950 text-white transition">Todas</button>
+          <button type="button" data-line="Deportivo" class="filter-line-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Deportivo</button>
+          <button type="button" data-line="Egresados" class="filter-line-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Egresados</button>
+          <button type="button" data-line="Urbano" class="filter-line-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Urbano</button>
+        </div>
+      </div>
+
+      <!-- Catalog Table -->
+      <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left">
+            <thead class="bg-navy-950 text-xs uppercase text-slate-200">
+              <tr>
+                <th class="px-5 py-3.5 font-semibold">Prenda / Línea</th>
+                <th class="px-4 py-3.5 font-semibold">Tejido Principal</th>
+                <th class="px-4 py-3.5 font-semibold text-right">Costo Unitario</th>
+                <th class="px-4 py-3.5 font-semibold text-right text-emerald-300">Minorista / TN</th>
+                <th class="px-4 py-3.5 font-semibold text-right">Consumidor Final</th>
+                <th class="px-4 py-3.5 font-semibold text-right">Mayorista / Clubes</th>
+                <th class="px-5 py-3.5 font-semibold text-right">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tableCatalogBody" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+        <div id="catalogEmptyState" class="hidden py-12 text-center text-slate-400">
+          <p class="text-sm font-medium">No se encontraron prendas que coincidan con tu búsqueda.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MASTER CRUD MODAL -->
+  <div id="masterModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-navy-950/60 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md overflow-hidden">
+      <div class="bg-navy-950 text-white px-5 py-4 flex items-center justify-between">
+        <h3 id="masterModalTitle" class="font-bold text-base">Editar elemento</h3>
+        <button type="button" onclick="LibertyApp.closeMasterModal()" class="text-slate-300 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+      <form id="masterModalForm" class="p-5 space-y-4">
+        <div id="masterModalFields" class="space-y-3.5"></div>
+        <div class="pt-2 flex items-center justify-end gap-2">
+          <button type="button" onclick="LibertyApp.closeMasterModal()" class="px-4 py-2 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50">
+            Cancelar
+          </button>
+          <button type="submit" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold shadow-sm">
+            Guardar Cambios
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-50 space-y-2 pointer-events-none"></div>
+
+  <!-- SCRIPTS -->
+  <script src="js/store.js"></script>
+  <script src="js/calculator.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
