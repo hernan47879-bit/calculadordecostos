@@ -262,8 +262,8 @@ body.embed-mode header {
           </div>
 
           <!-- BLOCK 2: Tejido (hasta 50 ítems) -->
-          <div class="bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow border border-slate-200/90 overflow-hidden">
-            <div class="bg-gradient-to-r from-slate-50 to-white px-5 py-3.5 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
+          <div class="bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow border border-slate-200/90">
+            <div class="bg-gradient-to-r from-slate-50 to-white px-5 py-3.5 border-b border-slate-200/80 rounded-t-2xl flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2.5">
                 <span class="w-6 h-6 rounded-lg bg-navy-800 text-white text-xs font-bold flex items-center justify-center shadow-xs">2</span>
                 <h2 class="font-bold text-navy-950 text-sm sm:text-base">Tejido</h2>
@@ -287,8 +287,8 @@ body.embed-mode header {
           </div>
 
           <!-- BLOCK 3: Avíos e Insumos (hasta 50 ítems) -->
-          <div class="bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow border border-slate-200/90 overflow-hidden">
-            <div class="bg-gradient-to-r from-slate-50 to-white px-5 py-3.5 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
+          <div class="bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow border border-slate-200/90">
+            <div class="bg-gradient-to-r from-slate-50 to-white px-5 py-3.5 border-b border-slate-200/80 rounded-t-2xl flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2.5">
                 <span class="w-6 h-6 rounded-lg bg-navy-800 text-white text-xs font-bold flex items-center justify-center shadow-xs">3</span>
                 <h2 class="font-bold text-navy-950 text-sm sm:text-base">Avíos e Insumos</h2>
@@ -312,8 +312,8 @@ body.embed-mode header {
           </div>
 
           <!-- BLOCK 4: Mano de Obra (Talleres) (hasta 50 ítems) -->
-          <div class="bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow border border-slate-200/90 overflow-hidden">
-            <div class="bg-gradient-to-r from-slate-50 to-white px-5 py-3.5 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
+          <div class="bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow border border-slate-200/90">
+            <div class="bg-gradient-to-r from-slate-50 to-white px-5 py-3.5 border-b border-slate-200/80 rounded-t-2xl flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2.5">
                 <span class="w-6 h-6 rounded-lg bg-navy-800 text-white text-xs font-bold flex items-center justify-center shadow-xs">4</span>
                 <h2 class="font-bold text-navy-950 text-sm sm:text-base">Mano de Obra (Talleres)</h2>
@@ -337,8 +337,8 @@ body.embed-mode header {
           </div>
 
           <!-- BLOCK 5: Logística (hasta 50 ítems) -->
-          <div class="bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow border border-slate-200/90 overflow-hidden">
-            <div class="bg-gradient-to-r from-slate-50 to-white px-5 py-3.5 border-b border-slate-200/80 flex flex-wrap items-center justify-between gap-2">
+          <div class="bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow border border-slate-200/90">
+            <div class="bg-gradient-to-r from-slate-50 to-white px-5 py-3.5 border-b border-slate-200/80 rounded-t-2xl flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2.5">
                 <span class="w-6 h-6 rounded-lg bg-navy-800 text-white text-xs font-bold flex items-center justify-center shadow-xs">5</span>
                 <h2 class="font-bold text-navy-950 text-sm sm:text-base">Logística</h2>
@@ -416,10 +416,25 @@ body.embed-mode header {
                 <div>
                   <span class="text-xs font-semibold text-slate-500 uppercase tracking-wider block">Costo Total Unitario</span>
                   <span class="text-[11px] text-slate-400">Costo neto de producción</span>
+                  <span id="tTotalUnitCostIvaInfo" class="hidden text-[11px] font-semibold text-navy-800 block mt-0.5 tabular-nums">+ IVA: $ 0,00</span>
                 </div>
                 <div class="text-right">
                   <span id="tTotalUnitCost" class="text-2xl font-extrabold text-navy-950 tabular-nums block">$ 0,00</span>
+                  <span id="tTotalUnitCostWithIva" class="hidden text-xs font-bold text-navy-800 tabular-nums">c/ IVA: $ 0,00</span>
                   <span id="tTotalUnitCostUsd" class="hidden text-xs font-bold text-emerald-700 tabular-nums">U$S 0,00</span>
+                </div>
+              </div>
+
+              <!-- IVA Selector -->
+              <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/90">
+                <div class="flex items-center justify-between mb-2">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-slate-600">Sumar IVA al Resumen</span>
+                  <span id="tIvaActiveBadge" class="text-[11px] font-bold text-slate-500">Sin IVA</span>
+                </div>
+                <div class="grid grid-cols-3 gap-1.5" id="tIvaButtons">
+                  <button type="button" data-iva="0" onclick="LibertyApp.setIvaRate(0)" class="iva-btn active py-1.5 px-2 rounded-lg text-xs font-bold bg-navy-950 text-white transition">Sin IVA</button>
+                  <button type="button" data-iva="10.5" onclick="LibertyApp.setIvaRate(10.5)" class="iva-btn py-1.5 px-2 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition">+ 10,5%</button>
+                  <button type="button" data-iva="21" onclick="LibertyApp.setIvaRate(21)" class="iva-btn py-1.5 px-2 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition">+ 21%</button>
                 </div>
               </div>
 
@@ -436,12 +451,16 @@ body.embed-mode header {
                     <span class="text-xs font-bold text-navy-950">Minorista / Tiendanube</span>
                     <div class="text-right">
                       <span id="tPriceRetail" class="text-lg font-extrabold text-emerald-700 tabular-nums block">$ 0,00</span>
+                      <span id="tPriceRetailIvaSub" class="hidden text-[11px] text-slate-600 tabular-nums">s/IVA: $ 0,00</span>
                       <span id="tPriceRetailUsd" class="hidden text-[11px] font-bold text-emerald-800 tabular-nums">U$S 0,00</span>
                     </div>
                   </div>
-                  <div class="mt-1 flex items-center justify-between text-[11px] text-emerald-800 tabular-nums">
-                    <span id="tProfitRetail">Ganancia neta: $ 0,00 (0%)</span>
-                    <span id="tFeeRetail" class="text-slate-500">Comisión: $ 0,00</span>
+                  <div class="mt-2 pt-2 border-t border-emerald-200/70 flex items-center justify-between gap-2 tabular-nums">
+                    <span class="text-xs font-bold text-emerald-700" id="tProfitRetail">Ganancia: +$ 0,00</span>
+                    <span id="tProfitRetailPct" class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[11px] font-extrabold">0,0%</span>
+                  </div>
+                  <div class="mt-1 flex items-center justify-end text-[11px] text-slate-500 tabular-nums">
+                    <span id="tFeeRetail">Comisión: $ 0,00</span>
                   </div>
                 </div>
 
@@ -451,11 +470,13 @@ body.embed-mode header {
                     <span class="text-xs font-bold text-navy-950">Consumidor Final</span>
                     <div class="text-right">
                       <span id="tPriceEgresados" class="text-lg font-extrabold text-navy-800 tabular-nums block">$ 0,00</span>
+                      <span id="tPriceEgresadosIvaSub" class="hidden text-[11px] text-slate-600 tabular-nums">s/IVA: $ 0,00</span>
                       <span id="tPriceEgresadosUsd" class="hidden text-[11px] font-bold text-navy-700 tabular-nums">U$S 0,00</span>
                     </div>
                   </div>
-                  <div class="mt-1 flex items-center justify-between text-[11px] text-emerald-700 font-medium tabular-nums">
-                    <span id="tProfitEgresados">Ganancia neta: $ 0,00 (0%)</span>
+                  <div class="mt-2 pt-2 border-t border-slate-200/80 flex items-center justify-between gap-2 tabular-nums">
+                    <span class="text-xs font-bold text-emerald-700" id="tProfitEgresados">Ganancia: +$ 0,00</span>
+                    <span id="tProfitEgresadosPct" class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-extrabold border border-emerald-200">0,0%</span>
                   </div>
                 </div>
 
@@ -465,11 +486,13 @@ body.embed-mode header {
                     <span class="text-xs font-bold text-navy-950">Mayorista / Clubes</span>
                     <div class="text-right">
                       <span id="tPriceWholesale" class="text-lg font-extrabold text-navy-950 tabular-nums block">$ 0,00</span>
+                      <span id="tPriceWholesaleIvaSub" class="hidden text-[11px] text-slate-600 tabular-nums">s/IVA: $ 0,00</span>
                       <span id="tPriceWholesaleUsd" class="hidden text-[11px] font-bold text-slate-600 tabular-nums">U$S 0,00</span>
                     </div>
                   </div>
-                  <div class="mt-1 flex items-center justify-between text-[11px] text-emerald-700 font-medium tabular-nums">
-                    <span id="tProfitWholesale">Ganancia neta: $ 0,00 (0%)</span>
+                  <div class="mt-2 pt-2 border-t border-slate-200/80 flex items-center justify-between gap-2 tabular-nums">
+                    <span class="text-xs font-bold text-emerald-700" id="tProfitWholesale">Ganancia: +$ 0,00</span>
+                    <span id="tProfitWholesalePct" class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-extrabold border border-emerald-200">0,0%</span>
                   </div>
                 </div>
               </div>
@@ -590,14 +613,20 @@ body.embed-mode header {
 
       <!-- 2. Avíos -->
       <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-        <div class="bg-surface px-5 py-3.5 border-b border-slate-200 flex items-center justify-between">
+        <div class="bg-surface px-5 py-3.5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h2 class="font-bold text-navy-950 text-base">2. Avíos</h2>
             <p class="text-xs text-slate-500">Cierres, cordones, rib, etiquetas, bolsas e insumos</p>
           </div>
-          <button type="button" onclick="LibertyApp.openMasterModal('trim')" class="px-3.5 py-2 rounded-lg bg-navy-800 hover:bg-navy-900 text-white text-xs font-semibold transition shadow-sm">
-            + Nuevo Avío
-          </button>
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <div class="relative">
+              <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+              <input id="trimsSearch" type="text" placeholder="Buscar avío..." class="pl-9 pr-3 py-1.5 w-48 sm:w-56 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-navy-800" />
+            </div>
+            <button type="button" onclick="LibertyApp.openMasterModal('trim')" class="px-3.5 py-2 rounded-lg bg-navy-800 hover:bg-navy-900 text-white text-xs font-semibold transition shadow-sm whitespace-nowrap">
+              + Nuevo Avío
+            </button>
+          </div>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-sm text-left">
@@ -747,6 +776,27 @@ body.embed-mode header {
           </button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- POPUP ALERT / CONFIRM DIALOG -->
+  <div id="popupDialog" class="fixed inset-0 z-[60] hidden items-center justify-center bg-navy-950/65 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-2xl shadow-2xl border border-slate-200 w-full max-w-md overflow-hidden">
+      <div id="popupDialogHeader" class="bg-navy-950 text-white px-5 py-4 flex items-center justify-between">
+        <h3 id="popupDialogTitle" class="font-bold text-base">Aviso</h3>
+        <button type="button" onclick="LibertyApp.closePopup(false)" class="text-slate-300 hover:text-white text-xl leading-none">&times;</button>
+      </div>
+      <div class="p-5 space-y-4">
+        <p id="popupDialogMessage" class="text-sm text-slate-700 leading-relaxed"></p>
+        <div class="pt-1 flex items-center justify-end gap-2">
+          <button type="button" id="popupDialogCancelBtn" onclick="LibertyApp.closePopup(false)" class="hidden px-4 py-2 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600 hover:bg-slate-50">
+            Cancelar
+          </button>
+          <button type="button" id="popupDialogConfirmBtn" onclick="LibertyApp.closePopup(true)" class="px-4 py-2 rounded-lg bg-navy-800 hover:bg-navy-900 text-white text-xs font-bold shadow-sm">
+            Aceptar
+          </button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1412,20 +1462,32 @@ body.embed-mode header {
       logistics: { cost: logisticsUnitCost, pct: pct(logisticsUnitCost) }
     };
 
-    // 6. Automated Selling Prices
-    const prices = {
-      retail: calculateChannelPrice(
-        totalUnitCost,
-        settings.retailMarginPct,
-        settings.platformFeePct
-      ),
-      egresados: calculateChannelPrice(totalUnitCost, settings.egresadosMarginPct, 0),
-      wholesale: calculateChannelPrice(totalUnitCost, settings.wholesaleMarginPct, 0)
+    // 6. Automated Selling Prices (+ optional IVA 10.5% / 21%)
+    const ivaPct = num(recipe.ivaPct, 0);
+    const withIva = (ch) => {
+      const ivaAmount = ch.finalPrice * (ivaPct / 100);
+      return Object.assign({}, ch, {
+        ivaPct,
+        ivaAmount,
+        finalPriceWithIva: ch.finalPrice + ivaAmount
+      });
     };
+
+    const prices = {
+      retail: withIva(
+        calculateChannelPrice(totalUnitCost, settings.retailMarginPct, settings.platformFeePct)
+      ),
+      egresados: withIva(calculateChannelPrice(totalUnitCost, settings.egresadosMarginPct, 0)),
+      wholesale: withIva(calculateChannelPrice(totalUnitCost, settings.wholesaleMarginPct, 0))
+    };
+
+    const totalUnitCostIvaAmount = totalUnitCost * (ivaPct / 100);
+    const totalUnitCostWithIva = totalUnitCost + totalUnitCostIvaAmount;
 
     return {
       usdRate: getUsdRate(settings),
       quoteCurrency: recipe.quoteCurrency || 'ARS',
+      ivaPct,
       batchQty,
       fabric,
       fabricDetails,
@@ -1439,6 +1501,8 @@ body.embed-mode header {
       logisticsDetails,
       logisticsUnitCost,
       totalUnitCost,
+      totalUnitCostIvaAmount,
+      totalUnitCostWithIva,
       breakdown,
       prices
     };
@@ -1501,7 +1565,9 @@ body.embed-mode header {
   let catalogSearchQuery = '';
   let suppliersRatingFilter = 0;
   let suppliersSearchQuery = '';
+  let trimsSearchQuery = '';
   let modalContext = null; // { type: 'fabric'|'trim'|'labor'|'supplier', id: string|null }
+  let popupResolve = null;
 
   let quoter = createDefaultQuoter();
 
@@ -1511,6 +1577,7 @@ body.embed-mode header {
       line: 'Deportivo',
       batchQty: 1,
       quoteCurrency: 'ARS',
+      ivaPct: 0,
       supplierId: '',
       fabrics: [],
       trims: [],
@@ -1640,6 +1707,120 @@ body.embed-mode header {
     if (btn) btn.disabled = count >= MAX_SECTION_ITEMS;
   }
 
+  function renderComboHtml(idx, currentLabel, placeholder) {
+    return `
+      <div class="lw-combo relative" data-idx="${idx}" data-current-label="${escapeHtml(currentLabel)}">
+        <input type="text" value="${escapeHtml(currentLabel)}" placeholder="${escapeHtml(placeholder)}" autocomplete="off"
+          class="lw-combo-input w-full rounded-md border border-slate-300 pl-2.5 pr-7 py-1.5 text-xs sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-navy-800" />
+        <svg class="w-3.5 h-3.5 text-slate-400 absolute right-2 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <div class="lw-combo-menu hidden absolute left-0 right-0 top-full mt-1 z-30 bg-white border border-slate-200 rounded-xl shadow-xl max-h-56 overflow-y-auto divide-y divide-slate-100"></div>
+      </div>
+    `;
+  }
+
+  let floatingMenuEl = null;
+
+  function getFloatingMenu() {
+    if (!floatingMenuEl) {
+      floatingMenuEl = document.createElement('div');
+      floatingMenuEl.id = 'floatingComboMenu';
+      floatingMenuEl.className =
+        'hidden fixed z-[9999] bg-white border border-slate-200 rounded-xl shadow-2xl max-h-60 overflow-y-auto divide-y divide-slate-100';
+      document.body.appendChild(floatingMenuEl);
+    }
+    return floatingMenuEl;
+  }
+
+  function positionFloatingMenu(inp, menu) {
+    const rect = inp.getBoundingClientRect();
+    const spaceBelow = window.innerHeight - rect.bottom;
+    const menuHeight = Math.min(240, menu.scrollHeight || 200);
+    menu.style.left = `${rect.left}px`;
+    menu.style.width = `${Math.max(rect.width, 260)}px`;
+    if (spaceBelow < menuHeight + 12 && rect.top > menuHeight + 12) {
+      menu.style.top = 'auto';
+      menu.style.bottom = `${window.innerHeight - rect.top + 4}px`;
+    } else {
+      menu.style.bottom = 'auto';
+      menu.style.top = `${rect.bottom + 4}px`;
+    }
+  }
+
+  function attachSearchCombos(container, optionsList, getSelectedId, onSelect) {
+    const menu = getFloatingMenu();
+    container.querySelectorAll('.lw-combo').forEach((combo) => {
+      const idx = Number(combo.dataset.idx);
+      const inp = combo.querySelector('.lw-combo-input');
+
+      const renderMenu = (filterText) => {
+        const q = (filterText || '').trim().toLowerCase();
+        const selectedId = getSelectedId(idx);
+        const matches = q
+          ? optionsList.filter((o) => o.searchText.includes(q))
+          : optionsList;
+
+        if (!matches.length) {
+          menu.innerHTML = '<div class="px-3 py-2.5 text-xs text-slate-400">Sin coincidencias</div>';
+        } else {
+          menu.innerHTML = matches
+            .map((o) => {
+              const isSel = o.id === selectedId;
+              return `<button type="button" data-opt-id="${escapeHtml(o.id)}"
+                class="lw-combo-opt w-full text-left px-3 py-2 text-xs hover:bg-navy-800/10 transition flex items-center justify-between gap-2 ${
+                  isSel ? 'bg-emerald-50 font-bold text-emerald-800' : 'text-slate-700'
+                }">
+                <span class="truncate">${escapeHtml(o.label)}</span>
+                ${o.subLabel ? `<span class="text-[11px] text-slate-500 shrink-0 tabular-nums">${escapeHtml(o.subLabel)}</span>` : ''}
+              </button>`;
+            })
+            .join('');
+        }
+
+        menu.querySelectorAll('.lw-combo-opt').forEach((btn) => {
+          btn.addEventListener('mousedown', (e) => {
+            e.preventDefault();
+            menu.classList.add('hidden');
+            onSelect(idx, btn.dataset.optId);
+          });
+        });
+
+        menu.classList.remove('hidden');
+        positionFloatingMenu(inp, menu);
+      };
+
+      inp.addEventListener('focus', () => {
+        inp.select();
+        renderMenu('');
+      });
+
+      inp.addEventListener('input', () => {
+        renderMenu(inp.value);
+      });
+
+      inp.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          menu.classList.add('hidden');
+          inp.value = combo.dataset.currentLabel;
+          inp.blur();
+        } else if (e.key === 'Enter') {
+          const firstOpt = menu.querySelector('.lw-combo-opt');
+          if (firstOpt && !menu.classList.contains('hidden')) {
+            e.preventDefault();
+            menu.classList.add('hidden');
+            onSelect(idx, firstOpt.dataset.optId);
+          }
+        }
+      });
+
+      inp.addEventListener('blur', () => {
+        setTimeout(() => {
+          menu.classList.add('hidden');
+          inp.value = combo.dataset.currentLabel;
+        }, 140);
+      });
+    });
+  }
+
   // --- 2. TEJIDOS (hasta 50) ---
   function renderQuoterFabrics() {
     const list = document.getElementById('qFabricsList');
@@ -1663,18 +1844,13 @@ body.embed-mode header {
           : 0;
         const subtotal = base * (1 + (parseFloat(item.wastePct) || 0) / 100);
 
-        const fabOptions = db.fabrics
-          .map((f) => {
-            const arsKg = Calc.getFabricPricePerKgARS(f, db.settings);
-            const label =
-              f.currency === 'USD'
-                ? `${Calc.formatUSD(f.pricePerKg)} → ${Calc.formatARS(arsKg)}`
-                : Calc.formatARS(arsKg);
-            return `<option value="${escapeHtml(f.id)}" ${
-              f.id === item.fabricId ? 'selected' : ''
-            }>${escapeHtml(f.name)} (${label}/kg)</option>`;
-          })
-          .join('');
+        const fabLabel = fabObj
+          ? `${fabObj.name} (${
+              fabObj.currency === 'USD'
+                ? `${Calc.formatUSD(fabObj.pricePerKg)} → ${Calc.formatARS(priceKgARS)}`
+                : Calc.formatARS(priceKgARS)
+            }/kg)`
+          : 'Buscar tejido...';
 
         const specsText = fabObj
           ? `Ancho: ${Calc.formatNumber(fabObj.widthMeters)}m · Rinde: ${Calc.formatNumber(
@@ -1686,9 +1862,7 @@ body.embed-mode header {
           <div class="bg-surface p-3 rounded-lg border border-slate-200 space-y-2">
             <div class="grid grid-cols-12 gap-2 items-center">
               <div class="col-span-12 sm:col-span-5">
-                <select data-fab-idx="${idx}" class="q-fab-select w-full rounded-md border border-slate-300 px-2.5 py-1.5 text-xs sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-navy-800">
-                  ${fabOptions}
-                </select>
+                ${renderComboHtml(idx, fabLabel, 'Escribir para buscar tejido...')}
               </div>
               <div class="col-span-4 sm:col-span-2">
                 <select data-fab-idx="${idx}" class="q-fab-mode w-full rounded-md border border-slate-300 px-2 py-1.5 text-xs bg-white focus:outline-none focus:ring-2 focus:ring-navy-800">
@@ -1724,13 +1898,30 @@ body.embed-mode header {
       })
       .join('');
 
-    list.querySelectorAll('.q-fab-select').forEach((sel) => {
-      sel.addEventListener('change', (e) => {
-        quoter.fabrics[Number(e.target.dataset.fabIdx)].fabricId = e.target.value;
+    const fabComboOpts = db.fabrics.map((f) => {
+      const arsKg = Calc.getFabricPricePerKgARS(f, db.settings);
+      const subLabel =
+        f.currency === 'USD'
+          ? `${Calc.formatUSD(f.pricePerKg)} → ${Calc.formatARS(arsKg)}/kg`
+          : `${Calc.formatARS(arsKg)}/kg`;
+      const sup = (db.suppliers || []).find((s) => s.id === f.supplierId);
+      return {
+        id: f.id,
+        label: f.name,
+        subLabel,
+        searchText: `${f.name} ${sup ? sup.name : ''}`.toLowerCase()
+      };
+    });
+    attachSearchCombos(
+      list,
+      fabComboOpts,
+      (idx) => quoter.fabrics[idx].fabricId,
+      (idx, newId) => {
+        quoter.fabrics[idx].fabricId = newId;
         renderQuoterFabrics();
         updateQuoterTicket();
-      });
-    });
+      }
+    );
     list.querySelectorAll('.q-fab-mode').forEach((sel) => {
       sel.addEventListener('change', (e) => {
         quoter.fabrics[Number(e.target.dataset.fabIdx)].mode = e.target.value;
@@ -1811,25 +2002,18 @@ body.embed-mode header {
         const unitPriceARS = trimObj ? Calc.toARS(trimObj.unitPrice, trimObj.currency, db.settings) : 0;
         const subtotal = unitPriceARS * (parseFloat(item.qty) || 0);
 
-        const trimOptions = db.trims
-          .map((t) => {
-            const tARS = Calc.toARS(t.unitPrice, t.currency, db.settings);
-            const tLabel =
-              t.currency === 'USD'
-                ? `${Calc.formatUSD(t.unitPrice)} → ${Calc.formatARS(tARS)}`
-                : Calc.formatARS(tARS);
-            return `<option value="${escapeHtml(t.id)}" ${
-              t.id === item.trimId ? 'selected' : ''
-            }>${escapeHtml(t.name)} (${tLabel} / ${escapeHtml(t.unit)})</option>`;
-          })
-          .join('');
+        const trimLabel = trimObj
+          ? `${trimObj.name} (${
+              trimObj.currency === 'USD'
+                ? `${Calc.formatUSD(trimObj.unitPrice)} → ${Calc.formatARS(unitPriceARS)}`
+                : Calc.formatARS(unitPriceARS)
+            } / ${trimObj.unit})`
+          : 'Buscar avío...';
 
         return `
           <div class="grid grid-cols-12 gap-2.5 items-center bg-surface p-2.5 rounded-lg border border-slate-200">
             <div class="col-span-12 sm:col-span-6">
-              <select data-trim-idx="${idx}" class="q-trim-select w-full rounded-md border border-slate-300 px-2.5 py-1.5 text-xs sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-navy-800">
-                ${trimOptions}
-              </select>
+              ${renderComboHtml(idx, trimLabel, 'Escribir para buscar avío...')}
             </div>
             <div class="col-span-5 sm:col-span-3 flex items-center gap-1.5">
               <input data-trim-idx="${idx}" type="number" min="0" step="0.05" value="${
@@ -1850,14 +2034,30 @@ body.embed-mode header {
       })
       .join('');
 
-    list.querySelectorAll('.q-trim-select').forEach((sel) => {
-      sel.addEventListener('change', (e) => {
-        const idx = Number(e.target.dataset.trimIdx);
-        quoter.trims[idx].trimId = e.target.value;
+    const trimComboOpts = db.trims.map((t) => {
+      const tARS = Calc.toARS(t.unitPrice, t.currency, db.settings);
+      const subLabel =
+        t.currency === 'USD'
+          ? `${Calc.formatUSD(t.unitPrice)} → ${Calc.formatARS(tARS)} / ${t.unit}`
+          : `${Calc.formatARS(tARS)} / ${t.unit}`;
+      const sup = (db.suppliers || []).find((s) => s.id === t.supplierId);
+      return {
+        id: t.id,
+        label: t.name,
+        subLabel,
+        searchText: `${t.name} ${sup ? sup.name : ''}`.toLowerCase()
+      };
+    });
+    attachSearchCombos(
+      list,
+      trimComboOpts,
+      (idx) => quoter.trims[idx].trimId,
+      (idx, newId) => {
+        quoter.trims[idx].trimId = newId;
         renderQuoterTrims();
         updateQuoterTicket();
-      });
-    });
+      }
+    );
 
     list.querySelectorAll('.q-trim-qty').forEach((inp) => {
       inp.addEventListener('input', (e) => {
@@ -1916,22 +2116,14 @@ body.embed-mode header {
             : null;
         const costVal = foundRate ? foundRate.costPerGarment : item.manualCost || 0;
 
-        const rateOptions = [
-          '<option value="manual">-- Ingreso manual --</option>',
-          ...db.laborRates.map(
-            (r) =>
-              `<option value="${escapeHtml(r.id)}" ${
-                r.id === item.rateId ? 'selected' : ''
-              }>${escapeHtml(r.name)} (${Calc.formatARS(r.costPerGarment)})</option>`
-          )
-        ].join('');
+        const rateLabel = foundRate
+          ? `${foundRate.name} (${Calc.formatARS(foundRate.costPerGarment)})`
+          : '-- Ingreso manual --';
 
         return `
           <div class="grid grid-cols-12 gap-2 items-center bg-surface p-2.5 rounded-lg border border-slate-200">
             <div class="col-span-12 sm:col-span-5">
-              <select data-lab-idx="${idx}" class="q-lab-select w-full rounded-md border border-slate-300 px-2.5 py-1.5 text-xs sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-navy-800">
-                ${rateOptions}
-              </select>
+              ${renderComboHtml(idx, rateLabel, 'Buscar tarifa o manual...')}
             </div>
             <div class="col-span-6 sm:col-span-4">
               <input data-lab-idx="${idx}" type="text" value="${escapeHtml(
@@ -1951,10 +2143,28 @@ body.embed-mode header {
       })
       .join('');
 
-    list.querySelectorAll('.q-lab-select').forEach((sel) => {
-      sel.addEventListener('change', (e) => {
-        const idx = Number(e.target.dataset.labIdx);
-        const rateId = e.target.value;
+    const laborComboOpts = [
+      {
+        id: 'manual',
+        label: '-- Ingreso manual --',
+        subLabel: 'Personalizado',
+        searchText: 'ingreso manual personalizado'
+      },
+      ...db.laborRates.map((r) => {
+        const sup = (db.suppliers || []).find((s) => s.id === r.supplierId);
+        return {
+          id: r.id,
+          label: r.name,
+          subLabel: Calc.formatARS(r.costPerGarment),
+          searchText: `${r.name} ${r.category || ''} ${sup ? sup.name : ''}`.toLowerCase()
+        };
+      })
+    ];
+    attachSearchCombos(
+      list,
+      laborComboOpts,
+      (idx) => quoter.laborItems[idx].rateId || 'manual',
+      (idx, rateId) => {
         quoter.laborItems[idx].rateId = rateId;
         if (rateId !== 'manual') {
           const rate = db.laborRates.find((r) => r.id === rateId);
@@ -1966,8 +2176,8 @@ body.embed-mode header {
         }
         renderQuoterLabor();
         updateQuoterTicket();
-      });
-    });
+      }
+    );
 
     list.querySelectorAll('.q-lab-label').forEach((inp) => {
       inp.addEventListener('input', (e) => {
@@ -1982,8 +2192,10 @@ body.embed-mode header {
         quoter.laborItems[idx].rateId = 'manual';
         quoter.laborItems[idx].manualCost = Math.max(0, parseFloat(e.target.value) || 0);
         const row = e.target.closest('.grid');
-        const sel = row.querySelector('.q-lab-select');
-        if (sel) sel.value = 'manual';
+        const combo = row.querySelector('.lw-combo');
+        const comboInp = row.querySelector('.lw-combo-input');
+        if (combo) combo.dataset.currentLabel = '-- Ingreso manual --';
+        if (comboInp) comboInp.value = '-- Ingreso manual --';
         updateQuoterTicket();
       });
     });
@@ -2111,7 +2323,32 @@ body.embed-mode header {
     updateQuoterTicket();
   }
 
+  function setIvaRate(rate) {
+    quoter.ivaPct = parseFloat(rate) || 0;
+    updateIvaButtonsUI();
+    updateQuoterTicket();
+  }
+
+  function updateIvaButtonsUI() {
+    const active = Number(quoter.ivaPct) || 0;
+    document.querySelectorAll('#tIvaButtons .iva-btn').forEach((btn) => {
+      const val = parseFloat(btn.dataset.iva) || 0;
+      const isMatch = Math.abs(val - active) < 0.01;
+      btn.className = isMatch
+        ? 'iva-btn active py-1.5 px-2 rounded-lg text-xs font-bold bg-navy-950 text-white transition shadow-xs'
+        : 'iva-btn py-1.5 px-2 rounded-lg text-xs font-bold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition';
+    });
+    const badge = document.getElementById('tIvaActiveBadge');
+    if (badge) {
+      badge.textContent = active > 0 ? `+ IVA ${Calc.formatNumber(active, active % 1 ? 1 : 0)}%` : 'Sin IVA';
+      badge.className = active > 0
+        ? 'text-[11px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200'
+        : 'text-[11px] font-bold text-slate-500';
+    }
+  }
+
   function updateQuoterTicket() {
+    updateIvaButtonsUI();
     const res = Calc.calculateGarment(quoter, db);
 
     // Section subtotals
@@ -2136,6 +2373,15 @@ body.embed-mode header {
     document.getElementById('tCostLabor').textContent = Calc.formatARS(res.laborOnlyCost);
     document.getElementById('tCostLogistics').textContent = Calc.formatARS(res.logisticsUnitCost);
     document.getElementById('tTotalUnitCost').textContent = Calc.formatARS(res.totalUnitCost);
+    const hasIva = res.ivaPct > 0;
+    const costIvaInfo = document.getElementById('tTotalUnitCostIvaInfo');
+    const costWithIvaEl = document.getElementById('tTotalUnitCostWithIva');
+    costIvaInfo.classList.toggle('hidden', !hasIva);
+    costWithIvaEl.classList.toggle('hidden', !hasIva);
+    if (hasIva) {
+      costIvaInfo.textContent = `+ IVA (${Calc.formatNumber(res.ivaPct, res.ivaPct % 1 ? 1 : 0)}%): ${Calc.formatARS(res.totalUnitCostIvaAmount)}`;
+      costWithIvaEl.textContent = `c/ IVA: ${Calc.formatARS(res.totalUnitCostWithIva)}`;
+    }
 
     // Stacked Bar
     document.getElementById('barFabric').style.width = `${res.breakdown.fabric.pct}%`;
@@ -2157,32 +2403,65 @@ body.embed-mode header {
 
     // Selling prices
     const { retail, egresados, wholesale } = res.prices;
-    document.getElementById('tPriceRetail').textContent = Calc.formatARS(retail.finalPrice);
-    document.getElementById('tProfitRetail').textContent = `Ganancia neta: ${Calc.formatARS(
+    const ivaSuffix = hasIva ? ` (+IVA)` : '';
+
+    document.getElementById('tPriceRetail').textContent = Calc.formatARS(
+      hasIva ? retail.finalPriceWithIva : retail.finalPrice
+    );
+    document.getElementById('tProfitRetail').textContent = `Ganancia: +${Calc.formatARS(
       retail.netProfit
-    )} (${Calc.formatNumber(retail.netMarginOnCostPct, 1)}%)`;
+    )}`;
+    document.getElementById('tProfitRetailPct').textContent = `${Calc.formatNumber(
+      retail.netMarginOnCostPct,
+      1
+    )}%`;
     document.getElementById('tFeeRetail').textContent = `Comisión (${Calc.formatNumber(
       retail.feePct,
       1
     )}%): ${Calc.formatARS(retail.feeAmount)}`;
 
-    document.getElementById('tPriceEgresados').textContent = Calc.formatARS(egresados.finalPrice);
-    document.getElementById('tProfitEgresados').textContent = `Ganancia neta: ${Calc.formatARS(
+    document.getElementById('tPriceEgresados').textContent = Calc.formatARS(
+      hasIva ? egresados.finalPriceWithIva : egresados.finalPrice
+    );
+    document.getElementById('tProfitEgresados').textContent = `Ganancia: +${Calc.formatARS(
       egresados.netProfit
-    )} (${Calc.formatNumber(egresados.netMarginOnCostPct, 1)}%)`;
+    )}`;
+    document.getElementById('tProfitEgresadosPct').textContent = `${Calc.formatNumber(
+      egresados.netMarginOnCostPct,
+      1
+    )}%`;
 
-    document.getElementById('tPriceWholesale').textContent = Calc.formatARS(wholesale.finalPrice);
-    document.getElementById('tProfitWholesale').textContent = `Ganancia neta: ${Calc.formatARS(
+    document.getElementById('tPriceWholesale').textContent = Calc.formatARS(
+      hasIva ? wholesale.finalPriceWithIva : wholesale.finalPrice
+    );
+    document.getElementById('tProfitWholesale').textContent = `Ganancia: +${Calc.formatARS(
       wholesale.netProfit
-    )} (${Calc.formatNumber(wholesale.netMarginOnCostPct, 1)}%)`;
+    )}`;
+    document.getElementById('tProfitWholesalePct').textContent = `${Calc.formatNumber(
+      wholesale.netMarginOnCostPct,
+      1
+    )}%`;
+
+    const ivaSubPairs = [
+      ['tPriceRetailIvaSub', retail],
+      ['tPriceEgresadosIvaSub', egresados],
+      ['tPriceWholesaleIvaSub', wholesale]
+    ];
+    ivaSubPairs.forEach(([elId, ch]) => {
+      const el = document.getElementById(elId);
+      el.classList.toggle('hidden', !hasIva);
+      if (hasIva) {
+        el.textContent = `s/IVA: ${Calc.formatARS(ch.finalPrice)} · IVA: ${Calc.formatARS(ch.ivaAmount)}`;
+      }
+    });
 
     // Show USD equivalents when finished product is quoted in USD
     const showUsd = res.quoteCurrency === 'USD';
     const usdMappings = [
-      ['tTotalUnitCostUsd', res.totalUnitCost],
-      ['tPriceRetailUsd', retail.finalPrice],
-      ['tPriceEgresadosUsd', egresados.finalPrice],
-      ['tPriceWholesaleUsd', wholesale.finalPrice]
+      ['tTotalUnitCostUsd', hasIva ? res.totalUnitCostWithIva : res.totalUnitCost],
+      ['tPriceRetailUsd', hasIva ? retail.finalPriceWithIva : retail.finalPrice],
+      ['tPriceEgresadosUsd', hasIva ? egresados.finalPriceWithIva : egresados.finalPrice],
+      ['tPriceWholesaleUsd', hasIva ? wholesale.finalPriceWithIva : wholesale.finalPrice]
     ];
     usdMappings.forEach(([elId, arsVal]) => {
       const el = document.getElementById(elId);
@@ -2309,17 +2588,25 @@ body.embed-mode header {
       })
       .join('');
 
-    // 2. Trims
+    // 2. Trims (with search filter)
     const trimBody = document.getElementById('tableTrimsBody');
-    trimBody.innerHTML = db.trims
-      .map((t) => {
-        const isUsd = t.currency === 'USD';
-        const priceARS = Calc.toARS(t.unitPrice, t.currency, db.settings);
-        const priceCell = isUsd
-          ? `<div class="font-bold text-emerald-700">${Calc.formatUSD(t.unitPrice)}</div><div class="text-[11px] text-slate-500">${Calc.formatARS(priceARS)}</div>`
-          : `<div class="font-bold text-slate-900">${Calc.formatARS(priceARS)}</div>`;
+    const tQuery = trimsSearchQuery.trim().toLowerCase();
+    const filteredTrims = db.trims.filter((t) => {
+      if (!tQuery) return true;
+      const sup = (db.suppliers || []).find((s) => s.id === t.supplierId);
+      const supName = sup ? sup.name.toLowerCase() : '';
+      return t.name.toLowerCase().includes(tQuery) || supName.includes(tQuery);
+    });
+    trimBody.innerHTML = filteredTrims.length
+      ? filteredTrims
+          .map((t) => {
+            const isUsd = t.currency === 'USD';
+            const priceARS = Calc.toARS(t.unitPrice, t.currency, db.settings);
+            const priceCell = isUsd
+              ? `<div class="font-bold text-emerald-700">${Calc.formatUSD(t.unitPrice)}</div><div class="text-[11px] text-slate-500">${Calc.formatARS(priceARS)}</div>`
+              : `<div class="font-bold text-slate-900">${Calc.formatARS(priceARS)}</div>`;
 
-        return `
+            return `
           <tr class="hover:bg-slate-50/80 transition">
             <td class="px-5 py-3 font-semibold text-navy-950">
               <div>
@@ -2336,8 +2623,9 @@ body.embed-mode header {
             </td>
           </tr>
         `;
-      })
-      .join('');
+          })
+          .join('')
+      : `<tr><td colspan="4" class="px-5 py-6 text-center text-xs text-slate-400">No se encontraron avíos que coincidan con "${escapeHtml(trimsSearchQuery)}".</td></tr>`;
 
     // 3. Labor Rates
     const labBody = document.getElementById('tableLaborBody');
@@ -2541,15 +2829,75 @@ body.embed-mode header {
     modalContext = null;
   }
 
+  function showPopup({ title, message, isConfirm = false, confirmText = 'Aceptar', tone = 'navy' }) {
+    return new Promise((resolve) => {
+      popupResolve = resolve;
+      const modal = document.getElementById('popupDialog');
+      const header = document.getElementById('popupDialogHeader');
+      const titleEl = document.getElementById('popupDialogTitle');
+      const msgEl = document.getElementById('popupDialogMessage');
+      const cancelBtn = document.getElementById('popupDialogCancelBtn');
+      const confirmBtn = document.getElementById('popupDialogConfirmBtn');
+
+      header.className =
+        tone === 'danger'
+          ? 'bg-rose-700 text-white px-5 py-4 flex items-center justify-between'
+          : tone === 'warn'
+          ? 'bg-amber-600 text-white px-5 py-4 flex items-center justify-between'
+          : 'bg-navy-950 text-white px-5 py-4 flex items-center justify-between';
+
+      titleEl.textContent = title || 'Aviso';
+      msgEl.textContent = message || '';
+      cancelBtn.classList.toggle('hidden', !isConfirm);
+      confirmBtn.textContent = confirmText;
+      confirmBtn.className =
+        tone === 'danger'
+          ? 'px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold shadow-sm'
+          : 'px-4 py-2 rounded-lg bg-navy-800 hover:bg-navy-900 text-white text-xs font-bold shadow-sm';
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    });
+  }
+
+  function closePopup(result) {
+    const modal = document.getElementById('popupDialog');
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    if (popupResolve) {
+      const fn = popupResolve;
+      popupResolve = null;
+      fn(Boolean(result));
+    }
+  }
+
+  function hasDuplicateName(list, name, currentId) {
+    const target = (name || '').trim().toLowerCase();
+    if (!target) return false;
+    return (list || []).some(
+      (item) => item.id !== currentId && (item.name || '').trim().toLowerCase() === target
+    );
+  }
+
   function handleMasterModalSubmit(e) {
     e.preventDefault();
     if (!modalContext) return;
     const { type, id } = modalContext;
 
     if (type === 'fabric') {
+      const name = document.getElementById('mFabName').value.trim();
+      if (hasDuplicateName(db.fabrics, name, id)) {
+        showPopup({
+          title: 'Artículo duplicado',
+          message: `El tejido "${name}" ya se cargó anteriormente. No se permiten artículos duplicados.`,
+          tone: 'warn',
+          confirmText: 'Entendido'
+        });
+        return;
+      }
       const payload = {
         id: id || Store.generateId('fab'),
-        name: document.getElementById('mFabName').value.trim(),
+        name,
         widthMeters: Math.max(0.1, parseFloat(document.getElementById('mFabWidth').value) || 1.5),
         yieldMetersPerKg: Math.max(0.1, parseFloat(document.getElementById('mFabYield').value) || 1),
         currency: document.getElementById('mFabCurrency').value,
@@ -2563,9 +2911,19 @@ body.embed-mode header {
         db.fabrics.push(payload);
       }
     } else if (type === 'trim') {
+      const name = document.getElementById('mTrimName').value.trim();
+      if (hasDuplicateName(db.trims, name, id)) {
+        showPopup({
+          title: 'Artículo duplicado',
+          message: `El avío "${name}" ya se cargó anteriormente. No se permiten artículos duplicados.`,
+          tone: 'warn',
+          confirmText: 'Entendido'
+        });
+        return;
+      }
       const payload = {
         id: id || Store.generateId('trim'),
-        name: document.getElementById('mTrimName').value.trim(),
+        name,
         unit: document.getElementById('mTrimUnit').value,
         currency: document.getElementById('mTrimCurrency').value,
         unitPrice: Math.max(0, parseFloat(document.getElementById('mTrimPrice').value) || 0),
@@ -2578,9 +2936,19 @@ body.embed-mode header {
         db.trims.push(payload);
       }
     } else if (type === 'labor') {
+      const name = document.getElementById('mLabName').value.trim();
+      if (hasDuplicateName(db.laborRates, name, id)) {
+        showPopup({
+          title: 'Artículo duplicado',
+          message: `La tarifa "${name}" ya se cargó anteriormente. No se permiten artículos duplicados.`,
+          tone: 'warn',
+          confirmText: 'Entendido'
+        });
+        return;
+      }
       const payload = {
         id: id || Store.generateId('lab'),
-        name: document.getElementById('mLabName').value.trim(),
+        name,
         category: document.getElementById('mLabCat').value,
         costPerGarment: Math.max(0, parseFloat(document.getElementById('mLabCost').value) || 0),
         supplierId: document.getElementById('mLabSupplier').value
@@ -2592,9 +2960,19 @@ body.embed-mode header {
         db.laborRates.push(payload);
       }
     } else if (type === 'supplier') {
+      const name = document.getElementById('mSupName').value.trim();
+      if (hasDuplicateName(db.suppliers, name, id)) {
+        showPopup({
+          title: 'Proveedor duplicado',
+          message: `El proveedor "${name}" ya se cargó anteriormente.`,
+          tone: 'warn',
+          confirmText: 'Entendido'
+        });
+        return;
+      }
       const payload = {
         id: id || Store.generateId('sup'),
-        name: document.getElementById('mSupName').value.trim(),
+        name,
         category: document.getElementById('mSupCat').value,
         phone: document.getElementById('mSupPhone').value.trim(),
         rating: Math.max(1, Math.min(5, parseInt(document.getElementById('mSupRating').value, 10) || 5)),
@@ -2618,10 +2996,57 @@ body.embed-mode header {
     showToast('Base actualizada y catálogo recalculado automáticamente.');
   }
 
-  function deleteMasterItem(type, id) {
-    if (!confirm('¿Eliminar este elemento de la Base Maestra?')) return;
+  async function deleteMasterItem(type, id) {
+    if (type === 'trim') {
+      const trimObj = db.trims.find((t) => t.id === id);
+      const trimName = trimObj ? trimObj.name : 'este avío';
+      const confirmed = await showPopup({
+        title: 'Confirmar eliminación de avío',
+        message: `¿Confirmás eliminar el avío "${trimName}"? Se eliminará también de todos los artículos del catálogo y del cotizador que lo lleven.`,
+        isConfirm: true,
+        confirmText: 'Sí, eliminar avío',
+        tone: 'danger'
+      });
+      if (!confirmed) return;
+
+      db.trims = db.trims.filter((t) => t.id !== id);
+      let affectedCount = 0;
+      db.catalog.forEach((gar) => {
+        if (Array.isArray(gar.trims) && gar.trims.some((item) => item.trimId === id)) {
+          gar.trims = gar.trims.filter((item) => item.trimId !== id);
+          affectedCount++;
+        }
+      });
+      if (Array.isArray(quoter.trims)) {
+        quoter.trims = quoter.trims.filter((item) => item.trimId !== id);
+      }
+
+      Store.saveDB(db);
+      updateNavBadge();
+      renderMasterTables();
+      renderQuoter();
+      renderCatalog();
+      renderSuppliers();
+
+      await showPopup({
+        title: 'Avío eliminado',
+        message: `Se eliminó "${trimName}" de la base y de todos los artículos que lleven ese avío (${affectedCount} artículo(s) del catálogo actualizado(s)).`,
+        tone: 'navy',
+        confirmText: 'Aceptar'
+      });
+      return;
+    }
+
+    const ok = await showPopup({
+      title: 'Confirmar eliminación',
+      message: '¿Confirmás eliminar este elemento de la Base Maestra?',
+      isConfirm: true,
+      confirmText: 'Eliminar',
+      tone: 'danger'
+    });
+    if (!ok) return;
+
     if (type === 'fabric') db.fabrics = db.fabrics.filter((f) => f.id !== id);
-    if (type === 'trim') db.trims = db.trims.filter((t) => t.id !== id);
     if (type === 'labor') db.laborRates = db.laborRates.filter((r) => r.id !== id);
     if (type === 'supplier') db.suppliers = db.suppliers.filter((s) => s.id !== id);
 
@@ -2682,6 +3107,10 @@ body.embed-mode header {
             ? 'bg-amber-100 text-amber-800'
             : 'bg-slate-200 text-slate-800';
 
+        const hasIva = calc.ivaPct > 0;
+        const ivaBadge = hasIva
+          ? `<span class="ml-1.5 px-1.5 py-0.5 rounded bg-navy-800/10 text-navy-800 text-[10px] font-bold">IVA ${Calc.formatNumber(calc.ivaPct, calc.ivaPct % 1 ? 1 : 0)}%</span>`
+          : '';
         const isUsdGarment = item.quoteCurrency === 'USD';
         const usdLine = (ars) =>
           isUsdGarment
@@ -2696,6 +3125,7 @@ body.embed-mode header {
               <div class="font-bold text-navy-950">
                 ${escapeHtml(item.name)}
                 ${isUsdGarment ? '<span class="ml-1.5 px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">USD</span>' : ''}
+                ${ivaBadge}
               </div>
               <div class="mt-0.5 flex items-center gap-2">
                 <span class="px-2 py-0.5 rounded text-[11px] font-semibold ${lineBadge}">${escapeHtml(
@@ -2723,20 +3153,26 @@ body.embed-mode header {
             </td>
             <td class="px-4 py-3.5 text-right tabular-nums">
               <div class="font-extrabold text-emerald-700">${Calc.formatARS(
-                calc.prices.retail.finalPrice
+                hasIva ? calc.prices.retail.finalPriceWithIva : calc.prices.retail.finalPrice
               )}</div>
-              ${usdLine(calc.prices.retail.finalPrice)}
-              <div class="text-[11px] text-emerald-600">+${Calc.formatARS(
+              ${usdLine(hasIva ? calc.prices.retail.finalPriceWithIva : calc.prices.retail.finalPrice)}
+              <div class="text-[11px] font-semibold text-emerald-600">+${Calc.formatARS(
                 calc.prices.retail.netProfit
-              )} neto</div>
+              )} (${Calc.formatNumber(calc.prices.retail.netMarginOnCostPct, 1)}%)</div>
             </td>
-            <td class="px-4 py-3.5 text-right font-bold text-navy-800 tabular-nums">
-              <div>${Calc.formatARS(calc.prices.egresados.finalPrice)}</div>
-              ${usdLine(calc.prices.egresados.finalPrice)}
+            <td class="px-4 py-3.5 text-right tabular-nums">
+              <div class="font-bold text-navy-800">${Calc.formatARS(hasIva ? calc.prices.egresados.finalPriceWithIva : calc.prices.egresados.finalPrice)}</div>
+              ${usdLine(hasIva ? calc.prices.egresados.finalPriceWithIva : calc.prices.egresados.finalPrice)}
+              <div class="text-[11px] font-semibold text-emerald-600">+${Calc.formatARS(
+                calc.prices.egresados.netProfit
+              )} (${Calc.formatNumber(calc.prices.egresados.netMarginOnCostPct, 1)}%)</div>
             </td>
-            <td class="px-4 py-3.5 text-right font-bold text-slate-800 tabular-nums">
-              <div>${Calc.formatARS(calc.prices.wholesale.finalPrice)}</div>
-              ${usdLine(calc.prices.wholesale.finalPrice)}
+            <td class="px-4 py-3.5 text-right tabular-nums">
+              <div class="font-bold text-slate-800">${Calc.formatARS(hasIva ? calc.prices.wholesale.finalPriceWithIva : calc.prices.wholesale.finalPrice)}</div>
+              ${usdLine(hasIva ? calc.prices.wholesale.finalPriceWithIva : calc.prices.wholesale.finalPrice)}
+              <div class="text-[11px] font-semibold text-emerald-600">+${Calc.formatARS(
+                calc.prices.wholesale.netProfit
+              )} (${Calc.formatNumber(calc.prices.wholesale.netMarginOnCostPct, 1)}%)</div>
             </td>
             <td class="px-5 py-3.5 text-right whitespace-nowrap space-x-2">
               <button type="button" onclick="LibertyApp.loadFromCatalog('${escapeHtml(
@@ -3066,24 +3502,6 @@ body.embed-mode header {
       });
     });
 
-    // Suppliers search & star rating filter
-    document.getElementById('suppliersSearch').addEventListener('input', (e) => {
-      suppliersSearchQuery = e.target.value;
-      renderSuppliers();
-    });
-    document.querySelectorAll('.filter-rating-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        suppliersRatingFilter = parseInt(btn.dataset.rating, 10) || 0;
-        document.querySelectorAll('.filter-rating-btn').forEach((b) => {
-          const isActive = b === btn;
-          b.className = isActive
-            ? 'filter-rating-btn active px-3 py-1.5 rounded-lg text-xs font-semibold bg-navy-950 text-white transition'
-            : 'filter-rating-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition';
-        });
-        renderSuppliers();
-      });
-    });
-
     // Master modal submit
     document.getElementById('masterModalForm').addEventListener('submit', handleMasterModalSubmit);
 
@@ -3104,6 +3522,15 @@ body.embed-mode header {
         renderCatalog();
       });
     });
+
+    // Trims search
+    const trimsSearchEl = document.getElementById('trimsSearch');
+    if (trimsSearchEl) {
+      trimsSearchEl.addEventListener('input', (e) => {
+        trimsSearchQuery = e.target.value;
+        renderMasterTables();
+      });
+    }
 
     // Suppliers search & star rating filter
     document.getElementById('suppliersSearch').addEventListener('input', (e) => {
@@ -3193,8 +3620,10 @@ body.embed-mode header {
     removeLogisticsRow,
     saveCurrentGarment,
     resetQuoter,
+    setIvaRate,
     openMasterModal,
     closeMasterModal,
+    closePopup,
     deleteMasterItem,
     confirmResetDefaults,
     loadFromCatalog,
