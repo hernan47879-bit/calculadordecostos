@@ -497,7 +497,7 @@ body.embed-mode header {
                 </div>
               </div>
 
-              <!-- Save CTA -->
+              <!-- Save & Cancel CTA -->
               <div class="pt-1 space-y-2">
                 <button type="button" onclick="LibertyApp.saveCurrentGarment()" id="btnSaveGarment" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow-md shadow-emerald-600/20 transition flex items-center justify-center gap-2">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
@@ -505,6 +505,9 @@ body.embed-mode header {
                 </button>
                 <button type="button" id="btnDuplicateNew" onclick="LibertyApp.saveCurrentGarment(true)" class="hidden w-full py-2 px-4 rounded-xl bg-navy-800 hover:bg-navy-900 text-white font-semibold text-xs transition">
                   Guardar como Nueva Variante
+                </button>
+                <button type="button" onclick="LibertyApp.resetQuoter()" class="w-full py-2 px-4 rounded-xl bg-white border border-slate-200 hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200 text-slate-600 font-semibold text-xs transition">
+                  Cancelar / Limpiar Cotizador
                 </button>
               </div>
             </div>
@@ -585,14 +588,20 @@ body.embed-mode header {
 
       <!-- 1. Tejidos (Telas) -->
       <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-        <div class="bg-surface px-5 py-3.5 border-b border-slate-200 flex items-center justify-between">
+        <div class="bg-surface px-5 py-3.5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h2 class="font-bold text-navy-950 text-base">1. Tejidos (Telas)</h2>
             <p class="text-xs text-slate-500">El Precio por Metro se calcula automáticamente (Precio/Kg ÷ Rinde)</p>
           </div>
-          <button type="button" onclick="LibertyApp.openMasterModal('fabric')" class="px-3.5 py-2 rounded-lg bg-navy-800 hover:bg-navy-900 text-white text-xs font-semibold transition shadow-sm">
-            + Nuevo Tejido
-          </button>
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <div class="relative">
+              <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+              <input id="fabricsSearch" type="text" placeholder="Buscar tejido..." class="pl-9 pr-3 py-1.5 w-48 sm:w-56 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-navy-800" />
+            </div>
+            <button type="button" onclick="LibertyApp.openMasterModal('fabric')" class="px-3.5 py-2 rounded-lg bg-navy-800 hover:bg-navy-900 text-white text-xs font-semibold transition shadow-sm whitespace-nowrap">
+              + Nuevo Tejido
+            </button>
+          </div>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-sm text-left">
@@ -645,14 +654,20 @@ body.embed-mode header {
 
       <!-- 3. Corte y Mano de Obra -->
       <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
-        <div class="bg-surface px-5 py-3.5 border-b border-slate-200 flex items-center justify-between">
+        <div class="bg-surface px-5 py-3.5 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h2 class="font-bold text-navy-950 text-base">3. Corte y Mano de Obra (Talleres)</h2>
             <p class="text-xs text-slate-500">Tarifario base reutilizable por operación o prenda</p>
           </div>
-          <button type="button" onclick="LibertyApp.openMasterModal('labor')" class="px-3.5 py-2 rounded-lg bg-navy-800 hover:bg-navy-900 text-white text-xs font-semibold transition shadow-sm">
-            + Nueva Tarifa
-          </button>
+          <div class="flex items-center gap-2.5 flex-wrap">
+            <div class="relative">
+              <svg class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+              <input id="laborSearch" type="text" placeholder="Buscar tarifa..." class="pl-9 pr-3 py-1.5 w-48 sm:w-56 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-navy-800" />
+            </div>
+            <button type="button" onclick="LibertyApp.openMasterModal('labor')" class="px-3.5 py-2 rounded-lg bg-navy-800 hover:bg-navy-900 text-white text-xs font-semibold transition shadow-sm whitespace-nowrap">
+              + Nueva Tarifa
+            </button>
+          </div>
         </div>
         <div class="overflow-x-auto">
           <table class="w-full text-sm text-left">
@@ -1565,7 +1580,9 @@ body.embed-mode header {
   let catalogSearchQuery = '';
   let suppliersRatingFilter = 0;
   let suppliersSearchQuery = '';
+  let fabricsSearchQuery = '';
   let trimsSearchQuery = '';
+  let laborSearchQuery = '';
   let modalContext = null; // { type: 'fabric'|'trim'|'labor'|'supplier', id: string|null }
   let popupResolve = null;
 
@@ -1850,13 +1867,13 @@ body.embed-mode header {
                 ? `${Calc.formatUSD(fabObj.pricePerKg)} → ${Calc.formatARS(priceKgARS)}`
                 : Calc.formatARS(priceKgARS)
             }/kg)`
-          : 'Buscar tejido...';
+          : '';
 
         const specsText = fabObj
           ? `Ancho: ${Calc.formatNumber(fabObj.widthMeters)}m · Rinde: ${Calc.formatNumber(
               fabObj.yieldMetersPerKg
             )} m/kg · $/m: ${Calc.formatARS(priceMeterARS)}`
-          : 'Tejido no encontrado';
+          : 'Escribí y seleccioná un tejido';
 
         return `
           <div class="bg-surface p-3 rounded-lg border border-slate-200 space-y-2">
@@ -1968,9 +1985,9 @@ body.embed-mode header {
       return;
     }
     quoter.fabrics.push({
-      fabricId: db.fabrics[0].id,
+      fabricId: '',
       mode: 'kg',
-      qty: 0.25,
+      qty: 0,
       wastePct: db.settings.defaultWastePct
     });
     renderQuoterFabrics();
@@ -2008,7 +2025,7 @@ body.embed-mode header {
                 ? `${Calc.formatUSD(trimObj.unitPrice)} → ${Calc.formatARS(unitPriceARS)}`
                 : Calc.formatARS(unitPriceARS)
             } / ${trimObj.unit})`
-          : 'Buscar avío...';
+          : '';
 
         return `
           <div class="grid grid-cols-12 gap-2.5 items-center bg-surface p-2.5 rounded-lg border border-slate-200">
@@ -2084,7 +2101,7 @@ body.embed-mode header {
       showToast(`Máximo ${MAX_SECTION_ITEMS} ítems de avíos por cotización.`, 'error');
       return;
     }
-    quoter.trims.push({ trimId: db.trims[0].id, qty: 1 });
+    quoter.trims.push({ trimId: '', qty: 1 });
     renderQuoterTrims();
     updateQuoterTicket();
   }
@@ -2118,7 +2135,9 @@ body.embed-mode header {
 
         const rateLabel = foundRate
           ? `${foundRate.name} (${Calc.formatARS(foundRate.costPerGarment)})`
-          : '-- Ingreso manual --';
+          : item.isManualEdited
+          ? '-- Ingreso manual --'
+          : '';
 
         return `
           <div class="grid grid-cols-12 gap-2 items-center bg-surface p-2.5 rounded-lg border border-slate-200">
@@ -2166,7 +2185,10 @@ body.embed-mode header {
       (idx) => quoter.laborItems[idx].rateId || 'manual',
       (idx, rateId) => {
         quoter.laborItems[idx].rateId = rateId;
-        if (rateId !== 'manual') {
+        if (rateId === 'manual') {
+          quoter.laborItems[idx].isManualEdited = true;
+        } else {
+          quoter.laborItems[idx].isManualEdited = false;
           const rate = db.laborRates.find((r) => r.id === rateId);
           if (rate) {
             quoter.laborItems[idx].manualCost = rate.costPerGarment;
@@ -2206,17 +2228,13 @@ body.embed-mode header {
       showToast(`Máximo ${MAX_SECTION_ITEMS} ítems de mano de obra por cotización.`, 'error');
       return;
     }
-    const firstRate = db.laborRates[0];
-    quoter.laborItems.push(
-      firstRate
-        ? {
-            rateId: firstRate.id,
-            label: firstRate.name,
-            category: firstRate.category,
-            manualCost: firstRate.costPerGarment
-          }
-        : { rateId: 'manual', label: 'Mano de obra', category: 'Confección', manualCost: 0 }
-    );
+    quoter.laborItems.push({
+      rateId: 'manual',
+      label: '',
+      category: 'Confección',
+      manualCost: 0,
+      isManualEdited: false
+    });
     renderQuoterLabor();
     updateQuoterTicket();
   }
@@ -2511,7 +2529,10 @@ body.embed-mode header {
           garment: payload,
           calculation: Calc.calculateGarment(payload, db)
         });
-        showToast(`"${name}" actualizada en el catálogo.`);
+        editingGarmentId = null;
+        quoter = createDefaultQuoter();
+        renderQuoter();
+        showToast(`"${name}" actualizada en el catálogo. Cotizador listo para otra prenda.`);
         return;
       }
     }
@@ -2520,15 +2541,16 @@ body.embed-mode header {
     payload.createdAt = now;
     payload.updatedAt = now;
     db.catalog.unshift(payload);
-    editingGarmentId = payload.id;
     Store.saveDB(db);
     updateNavBadge();
-    renderQuoter();
     notifyParentCRM('GARMENT_SAVED', {
       garment: payload,
       calculation: Calc.calculateGarment(payload, db)
     });
-    showToast(`"${name}" guardada en el catálogo.`);
+    editingGarmentId = null;
+    quoter = createDefaultQuoter();
+    renderQuoter();
+    showToast(`"${name}" guardada en el catálogo. Cotizador listo para otra prenda.`);
   }
 
   function resetQuoter() {
@@ -2555,18 +2577,26 @@ body.embed-mode header {
     document.getElementById('sEgresadosMargin').value = db.settings.egresadosMarginPct;
     document.getElementById('sWholesaleMargin').value = db.settings.wholesaleMarginPct;
 
-    // 1. Fabrics
+    // 1. Fabrics (with search filter)
     const fabBody = document.getElementById('tableFabricsBody');
-    fabBody.innerHTML = db.fabrics
-      .map((f) => {
-        const isUsd = f.currency === 'USD';
-        const priceKgARS = Calc.getFabricPricePerKgARS(f, db.settings);
-        const pricePerMeter = Calc.getFabricPricePerMeter(f, db.settings);
-        const priceKgCell = isUsd
-          ? `<div class="font-bold text-emerald-700">${Calc.formatUSD(f.pricePerKg)}</div><div class="text-[11px] text-slate-500">${Calc.formatARS(priceKgARS)}</div>`
-          : `<div class="font-medium text-slate-900">${Calc.formatARS(priceKgARS)}</div>`;
+    const fQuery = fabricsSearchQuery.trim().toLowerCase();
+    const filteredFabrics = db.fabrics.filter((f) => {
+      if (!fQuery) return true;
+      const sup = (db.suppliers || []).find((s) => s.id === f.supplierId);
+      const supName = sup ? sup.name.toLowerCase() : '';
+      return f.name.toLowerCase().includes(fQuery) || supName.includes(fQuery);
+    });
+    fabBody.innerHTML = filteredFabrics.length
+      ? filteredFabrics
+          .map((f) => {
+            const isUsd = f.currency === 'USD';
+            const priceKgARS = Calc.getFabricPricePerKgARS(f, db.settings);
+            const pricePerMeter = Calc.getFabricPricePerMeter(f, db.settings);
+            const priceKgCell = isUsd
+              ? `<div class="font-bold text-emerald-700">${Calc.formatUSD(f.pricePerKg)}</div><div class="text-[11px] text-slate-500">${Calc.formatARS(priceKgARS)}</div>`
+              : `<div class="font-medium text-slate-900">${Calc.formatARS(priceKgARS)}</div>`;
 
-        return `
+            return `
           <tr class="hover:bg-slate-50/80 transition">
             <td class="px-5 py-3 font-semibold text-navy-950">
               <div>
@@ -2585,8 +2615,9 @@ body.embed-mode header {
             </td>
           </tr>
         `;
-      })
-      .join('');
+          })
+          .join('')
+      : `<tr><td colspan="6" class="px-5 py-6 text-center text-xs text-slate-400">No se encontraron tejidos que coincidan con "${escapeHtml(fabricsSearchQuery)}".</td></tr>`;
 
     // 2. Trims (with search filter)
     const trimBody = document.getElementById('tableTrimsBody');
@@ -2627,11 +2658,23 @@ body.embed-mode header {
           .join('')
       : `<tr><td colspan="4" class="px-5 py-6 text-center text-xs text-slate-400">No se encontraron avíos que coincidan con "${escapeHtml(trimsSearchQuery)}".</td></tr>`;
 
-    // 3. Labor Rates
+    // 3. Labor Rates (with search filter)
     const labBody = document.getElementById('tableLaborBody');
-    labBody.innerHTML = db.laborRates
-      .map(
-        (r) => `
+    const lQuery = laborSearchQuery.trim().toLowerCase();
+    const filteredLabor = db.laborRates.filter((r) => {
+      if (!lQuery) return true;
+      const sup = (db.suppliers || []).find((s) => s.id === r.supplierId);
+      const supName = sup ? sup.name.toLowerCase() : '';
+      return (
+        r.name.toLowerCase().includes(lQuery) ||
+        (r.category || '').toLowerCase().includes(lQuery) ||
+        supName.includes(lQuery)
+      );
+    });
+    labBody.innerHTML = filteredLabor.length
+      ? filteredLabor
+          .map(
+            (r) => `
           <tr class="hover:bg-slate-50/80 transition">
             <td class="px-5 py-3 font-semibold text-navy-950">
               <div>${escapeHtml(r.name)}</div>
@@ -2645,8 +2688,9 @@ body.embed-mode header {
             </td>
           </tr>
         `
-      )
-      .join('');
+          )
+          .join('')
+      : `<tr><td colspan="4" class="px-5 py-6 text-center text-xs text-slate-400">No se encontraron tarifas que coincidan con "${escapeHtml(laborSearchQuery)}".</td></tr>`;
   }
 
   function openMasterModal(type, id = null) {
@@ -3523,11 +3567,25 @@ body.embed-mode header {
       });
     });
 
-    // Trims search
+    // Master tables search (Fabrics, Trims, Labor)
+    const fabricsSearchEl = document.getElementById('fabricsSearch');
+    if (fabricsSearchEl) {
+      fabricsSearchEl.addEventListener('input', (e) => {
+        fabricsSearchQuery = e.target.value;
+        renderMasterTables();
+      });
+    }
     const trimsSearchEl = document.getElementById('trimsSearch');
     if (trimsSearchEl) {
       trimsSearchEl.addEventListener('input', (e) => {
         trimsSearchQuery = e.target.value;
+        renderMasterTables();
+      });
+    }
+    const laborSearchEl = document.getElementById('laborSearch');
+    if (laborSearchEl) {
+      laborSearchEl.addEventListener('input', (e) => {
+        laborSearchQuery = e.target.value;
         renderMasterTables();
       });
     }
